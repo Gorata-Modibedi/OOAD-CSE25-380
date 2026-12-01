@@ -1,5 +1,3 @@
-package GUI;
-
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -9,6 +7,12 @@ import javafx.scene.layout.VBox;
 public class DashboardView {
 
     private VBox root = new VBox(20);
+
+    private Button accountButton = new Button("My Account");
+    private Button depositButton = new Button("Deposit");
+    private Button withdrawButton = new Button("Withdraw");
+    private Button historyButton = new Button("Transaction History");
+    private Button logoutButton = new Button("Logout");
 
     public DashboardView(int customerId) {
 
@@ -23,12 +27,6 @@ public class DashboardView {
             "Welcome, Customer " + customerId
         );
         welcome.setStyle("-fx-font-size: 18px;");
-
-        Button accountButton = new Button("My Account");
-        Button depositButton = new Button("Deposit");
-        Button withdrawButton = new Button("Withdraw");
-        Button historyButton = new Button("Transaction History");
-        Button logoutButton = new Button("Logout");
 
         accountButton.setMaxWidth(250);
         depositButton.setMaxWidth(250);
@@ -53,5 +51,25 @@ public class DashboardView {
 
     public VBox getRoot() {
         return root;
+    }
+
+    public Button getAccountButton() {
+        return accountButton;
+    }
+
+    public Button getDepositButton() {
+        return depositButton;
+    }
+
+    public Button getWithdrawButton() {
+        return withdrawButton;
+    }
+
+    public Button getHistoryButton() {
+        return historyButton;
+    }
+
+    public Button getLogoutButton() {
+        return logoutButton;
     }
 }

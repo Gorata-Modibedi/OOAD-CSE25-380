@@ -3,6 +3,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.Date;
 
 public class AccountDAO {
@@ -38,7 +39,6 @@ public class AccountDAO {
         }
     }
 
-    // READ: Find an account
     public void findAccount(String accountNumber) throws SQLException {
 
         String sql = "SELECT * FROM accounts WHERE account_number = ?";
@@ -62,7 +62,105 @@ public class AccountDAO {
         }
     }
 
-    // UPDATE: Update account details
+    public String getAccountType(String accountNumber) throws SQLException {
+
+        String sql = "SELECT account_type FROM accounts WHERE account_number = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, accountNumber);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    return result.getString("account_type");
+                }
+                return null;
+            }
+        }
+    }
+
+    public String getBranch(String accountNumber) throws SQLException {
+
+        String sql = "SELECT branch FROM accounts WHERE account_number = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, accountNumber);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    return result.getString("branch");
+                }
+                return null;
+            }
+        }
+    }
+    public double getBalance(String accountNumber) throws SQLException {
+
+        String sql = "SELECT balance FROM accounts WHERE account_number = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, accountNumber);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    return result.getDouble("balance");
+                }
+                return -1;
+            }
+        }
+    }
+
+    public int getOwnerId(String accountNumber) throws SQLException {
+
+        String sql = "SELECT customer_id FROM accounts WHERE account_number = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, accountNumber);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    return result.getInt("customer_id");
+                }
+                return -1;
+            }
+        }
+    }
+
+
+    public String getOpenDate(String accountNumber) throws SQLException {
+
+        String sql = "SELECT open_date FROM accounts WHERE account_number = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, accountNumber);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    return String.valueOf(result.getTimestamp("open_date"));
+                }
+                return null;
+            }
+        }
+    }
+
+    
+    public ArrayList<String> getAccountNumbers(int customerId) throws SQLException {
+
+        ArrayList<String> numbers = new ArrayList<String>();
+        String sql = "SELECT account_number FROM accounts "
+                + "WHERE customer_id = ? ORDER BY account_number";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, customerId);
+
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    numbers.add(result.getString("account_number"));
+                }
+            }
+        }
+        return numbers;
+    }
+
     public void updateAccount(String accountNumber, double balance,
                               String branch, String accountType)
             throws SQLException {
@@ -84,6 +182,19 @@ public class AccountDAO {
             } else {
                 System.out.println("Account not found!");
             }
+        }
+    }
+
+    // UPDATE: change only the balance (used after a deposit or withdrawal)
+    public void updateBalance(String accountNumber, double newBalance)
+            throws SQLException {
+
+        String sql = "UPDATE accounts SET balance = ? WHERE account_number = ?";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setDouble(1, newBalance);
+            statement.setString(2, accountNumber);
+            statement.executeUpdate();
         }
     }
 

@@ -76,6 +76,28 @@ public boolean authenticateCustomer(int customerId, String password)
 }
 
 
+// Find the smallest customer ID that is not used yet (1, 2, 3 ...)
+public int getNextCustomerId() throws SQLException {
+
+    String sql = "SELECT customer_id FROM customers WHERE customer_id = ?";
+    int id = 1;
+
+    while (true) {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+
+            try (ResultSet result = statement.executeQuery()) {
+                if (!result.next()) {
+                    return id;      // nobody has this ID, so use it
+                }
+            }
+        }
+        id++;                       // already taken, try the next one
+    }
+}
+
+
 public void updateCustomer(int customerId, String fullnames,
                            String address, String phone)
         throws SQLException {

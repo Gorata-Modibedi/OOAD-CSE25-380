@@ -1,4 +1,3 @@
-package GUI;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -15,6 +14,7 @@ public class TransactionView {
     private TextField amountField;
     private ComboBox<String> transactionTypeBox;
     private Button submitButton;
+    private Button backButton;
     private Label messageLabel;
 
     public TransactionView() {
@@ -45,8 +45,11 @@ public class TransactionView {
         amountField.setMaxWidth(250);
 
         submitButton = new Button("Submit Transaction");
+        backButton = new Button("Back");
 
         messageLabel = new Label();
+        messageLabel.setWrapText(true);
+        messageLabel.setMaxWidth(300);
 
         root.getChildren().addAll(
             title,
@@ -54,7 +57,8 @@ public class TransactionView {
             transactionTypeBox,
             amountField,
             submitButton,
-            messageLabel
+            messageLabel,
+            backButton
         );
 
         root.setPadding(new Insets(30));
@@ -80,6 +84,14 @@ public class TransactionView {
 
     public Button getSubmitButton() {
         return submitButton;
+    }
+
+    public Button getBackButton() {
+        return backButton;
+    }
+
+    public void setTransactionType(String type) {
+        transactionTypeBox.setValue(type);
     }
 
     public void showMessage(String message) {

@@ -3,6 +3,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.Date;
 
 public class TransactionDAO {
@@ -65,6 +66,38 @@ public class TransactionDAO {
         }
     }
 
+    
+    
+    public ArrayList<String> getTransactionsForCustomer(int customerId)
+            throws SQLException {
+
+        ArrayList<String> lines = new ArrayList<String>();
+
+        String sql = "SELECT t.transaction_id, t.type, t.amount, "
+                + "t.transaction_date, t.account_number "
+                + "FROM transactions t "
+                + "JOIN accounts a ON t.account_number = a.account_number "
+                + "WHERE a.customer_id = ? "
+                + "ORDER BY t.transaction_date DESC";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, customerId);
+
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    String line = result.getString("transaction_id") + "  |  "
+                            + result.getString("type") + "  |  BWP "
+                            + result.getDouble("amount") + "  |  "
+                            + result.getTimestamp("transaction_date") + "  |  "
+                            + result.getString("account_number");
+                    lines.add(line);
+                }
+            }
+        }
+        return lines;
+    }
+
     // UPDATE: Update a transaction
     public void updateTransaction(String transactionId, String type,
                                   double amount) throws SQLException {
@@ -114,5 +147,4 @@ public class TransactionDAO {
         }
     }
 
-    
 }

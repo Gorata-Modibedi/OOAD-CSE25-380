@@ -1,4 +1,3 @@
-package GUI;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -13,6 +12,7 @@ public class LoginView {
     private TextField idField = new TextField();
     private PasswordField passwordField = new PasswordField();
     private Button loginButton = new Button("LOGIN");
+    private Button registerButton = new Button("REGISTER");
     private Label messageLabel = new Label();
 
     public LoginView() {
@@ -41,6 +41,8 @@ public class LoginView {
             "-fx-padding: 10 20 10 20;"
         );
 
+        registerButton.setMaxWidth(250);
+
         messageLabel.setStyle("-fx-text-fill: red;");
 
         root.getChildren().addAll(
@@ -49,6 +51,7 @@ public class LoginView {
             idField,
             passwordField,
             loginButton,
+            registerButton,
             messageLabel
         );
 
@@ -71,6 +74,10 @@ public class LoginView {
 
     public Button getLoginButton() {
         return loginButton;
+    }
+
+    public Button getRegisterButton() {
+        return registerButton;
     }
 
     public void showMessage(String message) {
